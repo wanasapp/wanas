@@ -1,4 +1,4 @@
-var CACHE = 'wanas-v15';
+var CACHE = 'wanas-v16';
 var ASSETS = [
   './', 'index.html', 'main.css', 'main.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-180.png',
@@ -10,7 +10,7 @@ var ASSETS = [
   './cards/share-01.png','./cards/share-02.png','./cards/share-03.png','./cards/share-04.png','./cards/share-05.png','./cards/share-06.png','./cards/share-07.png','./cards/share-08.png','./cards/share-09.png','./cards/share-10.png'
 ];
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS.map(function (u) { return new Request(u, { cache: "reload" }); })); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
