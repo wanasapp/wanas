@@ -1,0 +1,27 @@
+var CACHE = 'wanas-v1';
+var ASSETS = [
+  './', 'index.html', 'main.css', 'main.js', 'manifest.webmanifest',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-180.png',
+  'assets/2L3TNOC4.woff2', 'assets/6HBTCF3E.woff2', 'assets/7UAGB34N.woff2',
+  'assets/DCUCO6EG.woff2', 'assets/E34RMFMI.woff2', 'assets/EDUFJISK.woff2',
+  'assets/ESVYJHOG.woff2', 'assets/GWBPHQBQ.woff2', 'assets/KZYIEKM3.woff2',
+  'assets/PQNVRRKH.otf', 'assets/RK4X2PXO.woff2', 'assets/WM77GZQE.ttf', 'assets/ZITNQAWX.woff2'
+];
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.map(function (k) { return k === CACHE ? null : caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+self.addEventListener('fetch', function (e) {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
+    return hit || fetch(e.request).then(function (res) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+      return res;
+    });
+  }));
+});

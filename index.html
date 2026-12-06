@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ونس</title>
+<meta name="description" content="صديقتك في رحلة صحتك: متابعة يومية لطيفة لعاداتك ومساراتك الصغيرة.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#d4688c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ونس">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="stylesheet" href="main.css">
+<style>html,body{margin:0;padding:0;background:#fff6f8;min-height:100vh}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// Standalone bridge: replaces the Instinct Files shell bridge with device-local storage.
+window.instinctFile = Object.freeze({
+  initialRoute: decodeURIComponent(location.hash.slice(1) || '/'),
+  route: function (p) { try { if (typeof p === 'string' && p.charAt(0) === '/' && p.charAt(1) !== '/') location.hash = p; } catch (e) {} },
+  asset: function (v) { return v; },
+  request: function (method, params) {
+    try {
+      if (method === 'local.read') {
+        var v = localStorage.getItem('wanas:' + (params && params.key));
+        return Promise.resolve(v === null ? { status: 'memory' } : { status: 'saved', value: v });
+      }
+      if (method === 'local.write') {
+        localStorage.setItem('wanas:' + (params && params.key), String(params && params.value));
+        return Promise.resolve({ status: 'saved' });
+      }
+      if (method === 'live.write') return Promise.resolve({ status: 'local' });
+    } catch (e) {}
+    return Promise.resolve({ status: 'unavailable' });
+  },
+  live: Object.freeze({ subscribe: function () { return function () {}; }, hold: function () {}, reveal: function () {} })
+});
+</script>
+<script src="main.js" crossorigin></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+</body>
+</html>
