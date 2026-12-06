@@ -12576,6 +12576,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const dayIdx = Math.floor(Date.now() / 864e5) % SHARE_CARDS.length;
     const [offset, setOffset] = (0, import_react30.useState)(0);
     const [shared, setShared] = (0, import_react30.useState)(false);
+    const [open, setOpen] = (0, import_react30.useState)(false);
+    const [modalTop, setModalTop] = (0, import_react30.useState)(12);
+    const secRef = (0, import_react30.useRef)(null);
+    const openModal = () => {
+      const el2 = secRef.current;
+      if (el2) {
+        const r = el2.getBoundingClientRect();
+        setModalTop(Math.max(12, Math.round(r.top + window.scrollY - 8)));
+      }
+      setOpen(true);
+    };
     const card = SHARE_CARDS[(dayIdx + offset) % SHARE_CARDS.length];
     const share = async () => {
       setShared(false);
@@ -12598,20 +12609,31 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       } catch (e2) {
       }
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("section", { className: "fm-card", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("section", { className: "fm-card", ref: secRef, children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h2", { children: "\u0643\u0648\u0646\u064A \u0648\u0646\u0633 \u0644\u062D\u062F \u{1F48C}" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-hint", children: "\u0643\u0627\u0631\u062A \u062A\u0634\u062C\u064A\u0639 \u062C\u062F\u064A\u062F \u0643\u0644 \u064A\u0648\u0645\u060C \u0627\u0628\u0639\u062A\u064A\u0647 \u0644\u0635\u0627\u062D\u0628\u062A\u0643 \u0623\u0648 \u0644\u062D\u062F \u064A\u062D\u062A\u0627\u062C\u0647." }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "fm-share-row", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("img", { className: "fm-share-img", src: card.src, alt: "\u0643\u0627\u0631\u062A \u062A\u0634\u062C\u064A\u0639 \u0645\u0646 \u0648\u0646\u0633" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "fm-share-thumb", onClick: openModal, "aria-label": "\u0627\u0639\u0631\u0636\u064A \u0627\u0644\u0643\u0627\u0631\u062A \u0643\u0628\u064A\u0631", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("img", { className: "fm-share-img", src: card.src, alt: "\u0643\u0627\u0631\u062A \u062A\u0634\u062C\u064A\u0639 \u0645\u0646 \u0648\u0646\u0633" }) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "fm-share-btns", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ne2, { variant: "primary", onClick: share, children: "\u0634\u0627\u0631\u0643\u064A \u0643\u0627\u0631\u062A \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ne2, { variant: "primary", onClick: openModal, children: "\u0634\u0648\u0641\u064A \u0627\u0644\u0643\u0627\u0631\u062A \u0643\u0628\u064A\u0631" }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ne2, { variant: "ghost", compact: true, onClick: () => {
             setOffset((o) => o + 1);
             setShared(false);
           }, children: "\u0643\u0627\u0631\u062A \u062A\u0627\u0646\u064A" })
         ] })
       ] }),
-      shared && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: "\u0627\u062A\u0628\u0639\u062A \u{1F338}" })
+      open && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "fm-share-overlay", role: "dialog", "aria-modal": "true", "aria-label": "\u0643\u0627\u0631\u062A \u0627\u0644\u062A\u0634\u062C\u064A\u0639", onClick: () => setOpen(false), children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "fm-share-modal", style: { marginTop: modalTop }, onClick: (e2) => e2.stopPropagation(), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "fm-share-close", onClick: () => setOpen(false), "aria-label": "\u0627\u0642\u0641\u0644\u064A", children: "\xD7" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("img", { className: "fm-share-big", src: card.src, alt: "\u0643\u0627\u0631\u062A \u062A\u0634\u062C\u064A\u0639 \u0645\u0646 \u0648\u0646\u0633" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "fm-share-modalbtns", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ne2, { variant: "primary", onClick: share, children: "\u0634\u0627\u0631\u0643\u064A \u0627\u0644\u0643\u0627\u0631\u062A \u{1F48C}" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ne2, { variant: "ghost", compact: true, onClick: () => {
+            setOffset((o) => o + 1);
+            setShared(false);
+          }, children: "\u0643\u0627\u0631\u062A \u062A\u0627\u0646\u064A" })
+        ] }),
+        shared && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: "\u0627\u062A\u0628\u0639\u062A \u{1F338}" })
+      ] }) })
     ] });
   }
   var STANDALONE = typeof window !== "undefined" && !!window.wanasStandalone;
