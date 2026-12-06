@@ -46,6 +46,22 @@ window.instinctFile = Object.freeze({
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  // Auto-update: when a new service worker takes over, reload once so the new version shows.
+  var wanasReloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (wanasReloaded) return;
+    wanasReloaded = true;
+    location.reload();
+  });
+  // Check for updates when the app is resumed from memory and every hour, not only on full loads.
+  var wanasPing = function () {
+    try {
+      navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); }).catch(function () {});
+    } catch (e) {}
+  };
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) wanasPing(); });
+  window.addEventListener('focus', wanasPing);
+  setInterval(wanasPing, 60 * 60 * 1000);
 }
 </script>
 </body>
