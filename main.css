@@ -4990,6 +4990,7 @@ button.file-compare-head {
   --ds-ink: #4a2a35;
   --ds-ink-2: #8a5d6b;
   --ds-teal: #d4688c;
+  --ds-cream: #fff7ec;
 }
 html,
 body,
@@ -5092,7 +5093,7 @@ body {
   margin-top: 10px;
 }
 .fm-add button {
-  background: #d4688c !important;
+  background: #3b1d33 !important;
   color: #fff !important;
   border-radius: 99px;
 }
@@ -5173,7 +5174,7 @@ body {
 .fm-barbox i {
   display: block;
   width: 100%;
-  background: #e58aa8;
+  background: #c0507a;
   border-radius: 10px;
 }
 .fm-monthbar {
@@ -5185,7 +5186,7 @@ body {
 .fm-nav {
   border: 0;
   background: #fff;
-  color: #d4688c;
+  color: #b8466c;
   font-size: 22px;
   border-radius: 50%;
   width: 44px;
@@ -5220,7 +5221,7 @@ body {
   background: #f5a9c2;
 }
 .fm-day.l3 {
-  background: #d4688c;
+  background: #b8466c;
   color: #fff;
 }
 .fm-day.today {
@@ -5248,7 +5249,7 @@ body {
 .fm-badge.got {
   color: #4a2a35;
   opacity: 1;
-  background: #ffe9ef;
+  background: #fff7ec;
 }
 .fm-emoji {
   font-size: 28px;
@@ -5374,7 +5375,7 @@ body {
 .fm-quote {
   margin: 10px 0 0;
   padding: 12px 14px;
-  background: #ffe9ef;
+  background: #fff7ec;
   border-radius: 14px;
   color: #4a2a35;
   line-height: 1.7;
@@ -5532,7 +5533,7 @@ body {
   aspect-ratio: auto;
   flex-direction: row;
   padding: 16px;
-  background: #fff6f8;
+  background: #fffaf1;
   border: 2px dashed #e8a7bb;
   box-shadow: none;
 }
@@ -5677,6 +5678,34 @@ body {
 .fm-today .fm-progress > i {
   background: #fff;
 }
+.fm-grid .fm-tile.fm-tv-cream {
+  background:
+    linear-gradient(
+      180deg,
+      #fffaf1,
+      #fcefd9);
+  box-shadow: 0 3px 0 #ecd9b8;
+}
+.fm-grid .fm-tile.fm-tv-white {
+  background: #fff;
+  box-shadow: 0 3px 0 #f2c4d3;
+}
+.fm-grid .fm-tile.fm-tv-plum {
+  background:
+    linear-gradient(
+      180deg,
+      #4a2a40,
+      #3b1d33);
+  box-shadow: 0 3px 0 #2a1322;
+}
+.fm-grid .fm-tile.fm-tv-plum .fm-tile-t {
+  color: #ffe9ef;
+}
+.fm-grid .fm-tile.fm-tv-plum .fm-tile-e {
+  background: #fff;
+  border-radius: 50%;
+  padding: 8px;
+}
 .fm-hero {
   margin: 2px 0 18px;
 }
@@ -5807,7 +5836,7 @@ body {
   background: #ffd9e4;
 }
 .fm-onb-dots span.on {
-  background: #d4688c;
+  background: #b8466c;
 }
 .fm-streak {
   display: flex;
@@ -5815,8 +5844,9 @@ body {
   gap: 10px;
   margin: 10px 0 0;
   padding: 12px 16px;
-  background: #fff0f5;
+  background: #fff;
   border: 1px solid #f6cfdd;
+  border-inline-start: 4px solid #b8466c;
   border-radius: 16px;
 }
 .fm-streak-n {
@@ -5835,7 +5865,7 @@ body {
   width: 100%;
   margin: 10px 0 0;
   padding: 12px 16px;
-  background: #d4688c;
+  background: #3b1d33;
   color: #fff;
   border: 0;
   border-radius: 16px;
