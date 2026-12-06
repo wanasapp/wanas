@@ -12499,6 +12499,44 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var today = () => (/* @__PURE__ */ new Date()).toLocaleDateString("ar-EG", { day: "numeric", month: "long" });
   var keyOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   var dayKey = () => keyOf(/* @__PURE__ */ new Date());
+  var ACTIVE_KEY = "wanas:active.v1";
+  var readActive = () => {
+    try {
+      return JSON.parse(localStorage.getItem(ACTIVE_KEY) || "{}") || {};
+    } catch (e2) {
+      return {};
+    }
+  };
+  var markActiveToday = () => {
+    try {
+      const a = readActive();
+      a[dayKey()] = 1;
+      localStorage.setItem(ACTIVE_KEY, JSON.stringify(a));
+    } catch (e2) {
+    }
+  };
+  function lightStreak(history) {
+    const active = readActive();
+    const ok = (d2) => (history[keyOf(d2)] || 0) > 0 || !!active[keyOf(d2)];
+    const d = /* @__PURE__ */ new Date();
+    if (!ok(d)) d.setDate(d.getDate() - 1);
+    let current = 0;
+    while (ok(d)) {
+      current++;
+      d.setDate(d.getDate() - 1);
+    }
+    const keys = /* @__PURE__ */ new Set([...Object.keys(history).filter((k3) => history[k3] > 0), ...Object.keys(active)]);
+    const days = [...keys].sort();
+    let best = 0, run = 0, prev = null;
+    for (const k3 of days) {
+      const [y, m, dd] = k3.split("-").map(Number);
+      const cur = new Date(y, m - 1, dd);
+      run = prev && Math.round((cur.getTime() - prev.getTime()) / 864e5) === 1 ? run + 1 : 1;
+      best = Math.max(best, run);
+      prev = cur;
+    }
+    return { current, best: Math.max(best, current) };
+  }
   var DEMO = false;
   var GOOD = 3;
   var demoHistory = () => {
@@ -12736,7 +12774,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (!goal || editing) return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("section", { className: "fm-card", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h2", { children: "\u0647\u062F\u0641\u064A \u0627\u0644\u0643\u0628\u064A\u0631 \u{1F3AF}" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-hint", children: "\u0647\u062F\u0641 \u0648\u0627\u062D\u062F \u0628\u0633\u060C \u0628\u062A\u0634\u062A\u063A\u0644\u064A \u0639\u0644\u064A\u0647 \u0644\u062D\u062F \u062A\u0627\u0631\u064A\u062E \u062A\u062E\u062A\u0627\u0631\u064A\u0647. \u0645\u062B\u0644\u0627: \u0623\u0644\u062A\u0632\u0645 \u0628\u0639\u0627\u062F\u0627\u062A\u064A \u0634\u0647\u0631 \u0643\u0627\u0645\u0644\u060C \u0623\u062E\u0644\u0635 \u0643\u0648\u0631\u0633\u060C \u0623\u062D\u0641\u0638 \u062C\u0632\u0621." }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-hint", children: "\u0647\u062F\u0641 \u0648\u0627\u062D\u062F \u0628\u0633\u060C \u0628\u062A\u0634\u062A\u063A\u0644\u064A \u0639\u0644\u064A\u0647 \u0644\u062D\u062F \u062A\u0627\u0631\u064A\u062E \u062A\u062E\u062A\u0627\u0631\u064A\u0647. \u0645\u062B\u0644\u0627: \u0623\u0648\u0635\u0644 \u0644\u0648\u0632\u0646 \u0623\u0646\u0627 \u0645\u0631\u062A\u0627\u062D\u0629 \u0645\u0639\u0627\u0647\u060C \u0623\u0644\u062A\u0632\u0645 \u0628\u0639\u0627\u062F\u0627\u062A\u064A \u0634\u0647\u0631 \u0643\u0627\u0645\u0644\u060C \u0623\u062E\u0644\u0635 \u0643\u0648\u0631\u0633\u060C \u0623\u062D\u0641\u0638 \u062C\u0632\u0621." }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "fm-add", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Kc, { label: "\u0647\u062F\u0641\u064A \u0647\u0648...", value: text, onChange: setText }) }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("label", { className: "fm-datelabel", children: [
@@ -13030,6 +13068,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (!saved.ready || !t && !withMood) return;
       const line = withMood ? `${mood} ${t}`.trim() : t;
       setEntries([{ id: Date.now(), date: today(), text: line }, ...entries].slice(0, 40));
+      markActiveToday();
       setText("");
     };
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
@@ -13240,6 +13279,115 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     { id: "wins", emoji: "\u{1F389}", title: "\u0627\u0646\u062A\u0635\u0627\u0631\u0627\u062A \u0635\u063A\u064A\u0631\u0629", short: "\u0627\u0644\u0644\u064A \u064A\u0641\u0631\u062D\u0643" },
     { id: "doc", emoji: "\u{1FA7A}", title: "\u0623\u0633\u0626\u0644\u0629 \u0644\u0644\u062F\u0643\u062A\u0648\u0631\u0629", short: "\u0627\u0643\u062A\u0628\u064A \u0648\u0627\u0633\u0623\u0644\u064A" }
   ];
+  var REMIND_LEADS = [
+    "\u064A\u0644\u0627 \u0646\u0633\u062C\u0644 \u064A\u0648\u0645\u0646\u0627 \u{1F338}",
+    "\u062F\u0642\u064A\u0642\u0629 \u0648\u0627\u062D\u062F\u0629 \u0644\u0646\u0641\u0633\u0643 \u{1F337}",
+    "\u064A\u0648\u0645\u0643 \u0645\u0633\u062A\u0646\u064A \u064A\u062A\u0633\u062C\u0644 \u2728",
+    "\u0648\u0646\u0633\u0643 \u0641\u0627\u0643\u0631\u0643\u060C \u062A\u0639\u0627\u0644\u064A \u0646\u0633\u062C\u0644 \u{1F319}",
+    "\u062E\u0637\u0648\u0629 \u0635\u063A\u064A\u0631\u0629 \u0643\u0644 \u064A\u0648\u0645 \u0628\u062A\u0641\u0631\u0642 \u{1F497}"
+  ];
+  var REFLECT_QS = [
+    "\u0625\u064A\u0647 \u0623\u062D\u0644\u0649 \u062D\u0627\u062C\u0629 \u062D\u0635\u0644\u062A\u0644\u0643 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647\u061F",
+    "\u0625\u064A\u0647 \u0627\u0644\u062D\u0627\u062C\u0629 \u0627\u0644\u0644\u064A \u0645\u0645\u062A\u0646\u0629 \u0644\u064A\u0647\u0627 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647\u061F",
+    "\u0625\u064A\u0647 \u0627\u0644\u0644\u064A \u0636\u062D\u0643\u0643 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647 \u0648\u0644\u0648 \u062D\u0627\u062C\u0629 \u0635\u063A\u064A\u0631\u0629\u061F",
+    "\u0625\u064A\u0647 \u0627\u0644\u062D\u0627\u062C\u0629 \u0627\u0644\u0644\u064A \u0635\u0628\u0631\u062A\u064A \u0639\u0644\u064A\u0647\u0627 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647\u061F",
+    "\u0642\u0648\u0644\u064A \u0644\u0646\u0641\u0633\u0643 \u0643\u0644\u0645\u0629 \u062D\u0644\u0648\u0629 \u062A\u0633\u062A\u0627\u0647\u0644\u064A\u0647\u0627 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647.",
+    "\u0625\u064A\u0647 \u0627\u0644\u0644\u064A \u062A\u0639\u0628\u0643 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647\u061F \u0648\u0627\u0643\u062A\u0628\u064A \u0625\u0646\u0643 \u0639\u062F\u0651\u064A\u062A\u064A\u0647.",
+    "\u0625\u064A\u0647 \u0623\u062C\u0645\u0644 \u0644\u062D\u0638\u0629 \u0647\u062F\u0648\u0621 \u0639\u062F\u062A \u0639\u0644\u064A\u0643\u064A \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647\u061F",
+    "\u0625\u064A\u0647 \u0627\u0644\u062D\u0627\u062C\u0629 \u0627\u0644\u0644\u064A \u0627\u062A\u0639\u0644\u0645\u062A\u064A\u0647\u0627 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647 \u0639\u0646 \u0646\u0641\u0633\u0643\u061F",
+    "\u0644\u0648 \u064A\u0648\u0645\u0643 \u0644\u0648\u0646 \u0648\u0627\u062D\u062F\u060C \u0647\u064A\u0643\u0648\u0646 \u0644\u0648\u0646 \u0625\u064A\u0647 \u0648\u0644\u064A\u0647\u061F",
+    "\u0625\u064A\u0647 \u0627\u0644\u062D\u0627\u062C\u0629 \u0627\u0644\u0635\u063A\u064A\u0631\u0629 \u0627\u0644\u0644\u064A \u0639\u0645\u0644\u062A\u064A\u0647\u0627 \u0644\u0646\u0641\u0633\u0643 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647\u061F",
+    "\u0645\u064A\u0646 \u0648\u0634\u0651\u0643 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647 \u0628\u0643\u0644\u0645\u0629 \u0623\u0648 \u0645\u0648\u0642\u0641 \u062D\u0644\u0648\u061F",
+    "\u0625\u064A\u0647 \u0627\u0644\u0644\u064A \u0645\u0633\u062A\u0646\u064A\u0629 \u0628\u0643\u0631\u0629 \u0639\u0634\u0627\u0646\u0647\u061F",
+    "\u0625\u064A\u0647 \u0627\u0644\u0639\u0627\u062F\u0629 \u0627\u0644\u0644\u064A \u0627\u0644\u062A\u0632\u0645\u062A\u064A \u0628\u064A\u0647\u0627 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647 \u0648\u0627\u0641\u062A\u062E\u0631\u064A \u0628\u064A\u0647\u0627\u061F",
+    "\u0627\u0643\u062A\u0628\u064A \u062D\u0627\u062C\u0629 \u0628\u062A\u0642\u0644\u0642\u0643\u060C \u0648\u0633\u064A\u0628\u064A\u0647\u0627 \u0647\u0646\u0627 \u0639\u0644\u0649 \u0627\u0644\u0635\u0641\u062D\u0629."
+  ];
+  var reflectToday = () => {
+    const now = /* @__PURE__ */ new Date();
+    const doy = Math.floor((now.getTime() - new Date(now.getFullYear(), 0, 1).getTime()) / 864e5);
+    return { lead: REMIND_LEADS[doy % REMIND_LEADS.length], q: REFLECT_QS[doy % REFLECT_QS.length] };
+  };
+  function Reminder({ checkedIn }) {
+    const [rem, setRem, saved] = yl("remind.v1", { on: false, time: "14:00" });
+    const [entries, setEntries, esaved] = yl("reflect.v1", []);
+    const [ans, setAns] = (0, import_react30.useState)("");
+    const canNotify = typeof Notification !== "undefined";
+    const [perm, setPerm] = (0, import_react30.useState)(canNotify ? Notification.permission : "unsupported");
+    const t = reflectToday();
+    const doneToday = entries.length > 0 && entries[0].d === dayKey();
+    const enable = () => {
+      if (canNotify && Notification.permission === "default") {
+        try {
+          Notification.requestPermission().then((p) => setPerm(p)).catch(() => void 0);
+        } catch (e2) {
+        }
+      }
+      if (saved.ready) setRem({ ...rem, on: true });
+    };
+    const off = () => {
+      if (saved.ready) setRem({ ...rem, on: false });
+    };
+    const saveAns = () => {
+      const a = ans.trim().slice(0, 500);
+      if (!esaved.ready || !a) return;
+      setEntries([{ d: dayKey(), q: t.q, a }, ...entries.filter((e2) => e2.d !== dayKey())].slice(0, 90));
+      markActiveToday();
+      setAns("");
+    };
+    const fmtTime = (tt3) => {
+      const [h2, m] = tt3.split(":").map(Number);
+      const d = /* @__PURE__ */ new Date();
+      d.setHours(h2, m, 0, 0);
+      return d.toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" });
+    };
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Card, { title: "\u0633\u0624\u0627\u0644 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647 \u{1F319}", hint: "\u062A\u062F\u0648\u064A\u0646 \u0648\u0627\u0633\u062A\u0628\u0637\u0627\u0646: \u0633\u0624\u0627\u0644 \u0648\u0627\u062D\u062F \u0643\u0644 \u064A\u0648\u0645\u060C \u0648\u0625\u062C\u0627\u0628\u062A\u0643 \u0628\u062A\u062A\u062D\u0641\u0638 \u0639\u0646\u062F\u0643 \u0628\u0633.", children: [
+        doneToday ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-goal", children: entries[0].q }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "fm-hint", children: [
+            "\u0625\u062C\u0627\u0628\u062A\u0643: ",
+            entries[0].a,
+            " \u{1F497}"
+          ] })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-goal", children: t.q }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "fm-add", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Kc, { label: "\u0625\u062C\u0627\u0628\u062A\u0643...", value: ans, onChange: setAns }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ne2, { variant: "primary", onClick: saveAns, children: "\u0627\u062D\u0641\u0638\u064A \u0625\u062C\u0627\u0628\u062A\u0643" })
+          ] })
+        ] }),
+        entries.length > (doneToday ? 1 : 0) && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h3", { className: "fm-sub", children: "\u0625\u062C\u0627\u0628\u0627\u062A\u0643 \u0627\u0644\u0644\u064A \u0641\u0627\u062A\u062A" }),
+          entries.slice(doneToday ? 1 : 0, 4).map((e2) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "fm-note", children: [
+            "\u{1F337} ",
+            e2.q,
+            " \u2014 ",
+            e2.a
+          ] }, e2.d))
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Card, { title: "\u0627\u0644\u062A\u0630\u0643\u064A\u0631 \u0627\u0644\u064A\u0648\u0645\u064A \u{1F514}", hint: "\u0643\u0644 \u064A\u0648\u0645 \u0641\u064A \u0627\u0644\u0645\u0639\u0627\u062F \u0627\u0644\u0644\u064A \u062A\u062E\u062A\u0627\u0631\u064A\u0647\u060C \u0631\u0633\u0627\u0644\u0629 \u0644\u0637\u064A\u0641\u0629 \u0628\u0633\u0624\u0627\u0644 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647 \u062A\u0641\u062A\u0643\u0631\u0643 \u062A\u0633\u062C\u0644\u064A.", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "fm-remindrow", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+            "input",
+            {
+              type: "time",
+              className: "fm-time",
+              dir: "ltr",
+              value: rem.time,
+              "aria-label": "\u0645\u0639\u0627\u062F \u0627\u0644\u062A\u0630\u0643\u064A\u0631",
+              onChange: (e2) => saved.ready && setRem({ ...rem, time: e2.target.value || "14:00" })
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ne2, { variant: rem.on ? "secondary" : "primary", onClick: rem.on ? off : enable, children: rem.on ? "\u0627\u0642\u0641\u0644\u064A \u0627\u0644\u062A\u0630\u0643\u064A\u0631" : "\u0634\u063A\u0644\u064A \u0627\u0644\u062A\u0630\u0643\u064A\u0631" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-hint", children: rem.on ? `\u0634\u063A\u0627\u0644 \u2705 \u0647\u0641\u062A\u0643\u0631\u0643 \u0643\u0644 \u064A\u0648\u0645 \u0627\u0644\u0633\u0627\u0639\u0629 ${fmtTime(rem.time)}. \u0644\u0648 \u0633\u062C\u0644\u062A\u064A \u0628\u062F\u0631\u064A\u060C \u0645\u0634 \u0647\u0632\u0639\u062C\u0643 \u{1F338}` : "\u0642\u0627\u0641\u0644 \u062F\u0644\u0648\u0642\u062A\u064A. \u0634\u063A\u0644\u064A\u0647 \u0648\u0627\u062E\u062A\u0627\u0631\u064A \u0627\u0644\u0645\u0639\u0627\u062F \u0627\u0644\u0644\u064A \u064A\u0631\u064A\u062D\u0643 \u{1F337}" }),
+        rem.on && checkedIn && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-hint", children: "\u0627\u0646\u062A\u064A \u0633\u062C\u0644\u062A\u064A \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647\u060C \u0641\u0645\u0634 \u0647\u064A\u062C\u064A\u0644\u0643 \u062A\u0630\u0643\u064A\u0631 \u{1F44F}" }),
+        rem.on && canNotify && perm === "denied" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-hint", children: "\u0625\u0634\u0639\u0627\u0631\u0627\u062A \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0645\u062A\u0642\u0641\u0648\u0644\u0629\u060C \u0641\u062A\u062D\u064A\u0647\u0627 \u0645\u0646 \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0639\u0634\u0627\u0646 \u064A\u0648\u0635\u0644\u0643 \u0625\u0634\u0639\u0627\u0631\u060C \u0648\u063A\u064A\u0631 \u0643\u062F\u0647 \u0647\u0641\u0643\u0631\u0643 \u0628\u0631\u0633\u0627\u0644\u0629 \u062C\u0648\u0647 \u0627\u0644\u062A\u0637\u0628\u064A\u0642." }),
+        rem.on && !canNotify && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-hint", children: "\u0627\u0644\u0645\u062A\u0635\u0641\u062D \u062F\u0647 \u0645\u0634 \u0628\u064A\u062F\u0639\u0645 \u0625\u0634\u0639\u0627\u0631\u0627\u062A\u060C \u0647\u0641\u0643\u0631\u0643 \u0628\u0631\u0633\u0627\u0644\u0629 \u062C\u0648\u0647 \u0627\u0644\u062A\u0637\u0628\u064A\u0642." })
+      ] })
+    ] });
+  }
   function AddToPage({ on: on2, toggle }) {
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("section", { className: "fm-card", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h2", { children: "\u0623\u0636\u064A\u0641\u064A \u0644\u0635\u0641\u062D\u062A\u0643 \u{1F337}" }),
@@ -13292,6 +13440,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M12 3 L14.2 9.8 L21 12 L14.2 14.2 L12 21 L9.8 14.2 L3 12 L9.8 9.8Z", ...p, fill: IS }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "19", cy: "5", r: "1.7", fill: IH })
       ] }),
+      bell: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M6 16 V11 A6 6 0 0 1 18 11 V16 L19.8 19 H4.2 Z", ...p, fill: IS }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M10 21.2 A2.2 2.2 0 0 0 14 21.2", ...p }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "12", cy: "3.4", r: "1.5", fill: IH })
+      ] }),
       add: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "12", cy: "12", r: "8.8", ...p, fill: "#fff", strokeDasharray: "2.6 2.6" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M12 8 V16 M8 12 H16", ...p, stroke: IH, strokeWidth: 2.2 })
@@ -13305,7 +13458,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     { id: "mood", emoji: "mood", title: "\u0645\u0632\u0627\u062C\u064A \u0648\u0637\u0627\u0642\u062A\u064A" },
     { id: "cure", emoji: "cure", title: "\u0631\u062D\u0644\u0629 \u0627\u0644\u0639\u0644\u0627\u062C" },
     { id: "goal", emoji: "goal", title: "\u0627\u0644\u0647\u062F\u0641 \u0627\u0644\u0643\u0628\u064A\u0631" },
-    { id: "tracks", emoji: "tracks", title: "\u062A\u0631\u0627\u0643\u0627\u062A\u064A \u0627\u0644\u0635\u063A\u064A\u0631\u0629" }
+    { id: "tracks", emoji: "tracks", title: "\u062A\u0631\u0627\u0643\u0627\u062A\u064A \u0627\u0644\u0635\u063A\u064A\u0631\u0629" },
+    { id: "remind", emoji: "bell", title: "\u0627\u0644\u062A\u0630\u0643\u064A\u0631 \u0627\u0644\u064A\u0648\u0645\u064A" }
   ];
   function App() {
     const [stored, setHistory] = yl("history.v1", {});
@@ -13313,6 +13467,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [on2, setOn, onSaved] = yl("extras.v1", []);
     const [screen, setScreen] = (0, import_react30.useState)("home");
     const [onb, setOnb] = yl("onboard.v1", "");
+    const [rem] = yl("remind.v1", { on: false, time: "14:00" });
+    const [reflects] = yl("reflect.v1", []);
+    const [banner, setBanner] = (0, import_react30.useState)(null);
+    const reflectedToday = reflects.length > 0 && reflects[0].d === dayKey();
     const go2 = (s) => {
       setScreen(s);
       try {
@@ -13326,8 +13484,35 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const hide = (id2) => () => toggle(id2);
     const show = (id2) => on2.includes(id2);
     const none = () => void 0;
-    const st3 = streaks(history);
+    const lst = lightStreak(history);
     const doneToday = history[dayKey()] || 0;
+    (0, import_react30.useEffect)(() => {
+      if (!rem.on) return;
+      const tick = () => {
+        try {
+          const [hh, mm] = rem.time.split(":").map(Number);
+          const now = /* @__PURE__ */ new Date();
+          if (now.getHours() * 60 + now.getMinutes() < hh * 60 + mm) return;
+          const k3 = dayKey();
+          if ((history[k3] || 0) > 0 || reflectedToday) return;
+          if (localStorage.getItem("wanas:remindlast.v1") === k3) return;
+          localStorage.setItem("wanas:remindlast.v1", k3);
+          const t2 = reflectToday();
+          const msg = `${t2.lead} \u0633\u0624\u0627\u0644 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647: ${t2.q}`;
+          if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+            try {
+              new Notification("\u0648\u0646\u0633 \u{1F338}", { body: msg });
+            } catch (e2) {
+            }
+          }
+          setBanner(msg);
+        } catch (e2) {
+        }
+      };
+      tick();
+      const t = setInterval(tick, 3e4);
+      return () => clearInterval(t);
+    }, [rem.on, rem.time, history, reflectedToday]);
     const foot = /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: "\u062F\u064A \u0623\u062F\u0627\u0629 \u0645\u062A\u0627\u0628\u0639\u0629 \u0634\u062E\u0635\u064A\u0629 \u0645\u0634 \u0628\u062F\u064A\u0644 \u0639\u0646 \u0627\u0644\u062F\u0643\u062A\u0648\u0631\u0629\u060C \u0648\u062E\u0637\u0629 \u062F\u0643\u062A\u0648\u0631\u062A\u0643 \u0647\u064A \u0627\u0644\u0623\u0633\u0627\u0633. \u0628\u064A\u0627\u0646\u0627\u062A\u0643 \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643\u060C \u0645\u062D\u062F\u0634 \u064A\u0634\u0648\u0641\u0647\u0627 \u063A\u064A\u0631\u0643." });
     if (screen === "home") return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(cu, { lang: "ar", dir: "rtl", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("header", { className: "fm-hero", children: [
@@ -13339,10 +13524,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "fm-today-k", children: "\u0623\u0647\u0645 \u062D\u0627\u062C\u0629 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "fm-today-t", children: doneToday >= HABITS.length ? "\u062E\u0644\u0635\u062A\u064A \u0639\u0627\u062F\u0627\u062A\u0643 \u0643\u0644\u0647\u0627 \u{1F389}" : `\u0639\u0627\u062F\u0627\u062A\u0643: ${ar2(doneToday)} \u0645\u0646 ${ar2(HABITS.length)}` }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "fm-progress", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", { style: { width: `${Math.round(Math.min(doneToday, HABITS.length) / HABITS.length * 100)}%` } }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "fm-today-s", children: [
-          st3.current > 0 ? `${ar2(st3.current)} \u0623\u064A\u0627\u0645 \u0648\u0631\u0627 \u0628\u0639\u0636 \u{1F525} \xB7 ` : "",
-          "\u0627\u0636\u063A\u0637\u064A \u0648\u0643\u0645\u0644\u064A"
-        ] })
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "fm-today-s", children: "\u0627\u0636\u063A\u0637\u064A \u0648\u0643\u0645\u0644\u064A" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "fm-streak", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "fm-streak-n", children: [
+          "\u{1F525} ",
+          ar2(lst.current)
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "fm-streak-t", children: lst.current === 0 ? "\u0627\u0628\u062F\u0623\u064A \u0633\u0644\u0633\u0644\u062A\u0643 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647\u060C \u0623\u064A \u062A\u0633\u062C\u064A\u0644 \u0628\u064A\u0639\u062F \u{1F331}" : `\u0623\u064A\u0627\u0645 \u0648\u0631\u0627 \u0628\u0639\u0636${lst.best > lst.current ? ` \xB7 \u0623\u0637\u0648\u0644 \u0633\u0644\u0633\u0644\u0629 ${ar2(lst.best)}` : ""} \xB7 \u0643\u0644 \u064A\u0648\u0645 \u0628\u064A\u0641\u0631\u0642` })
+      ] }),
+      banner && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { type: "button", className: "fm-remind-banner", onClick: () => {
+        setBanner(null);
+        go2("remind");
+      }, children: [
+        "\u{1F319} ",
+        banner,
+        " \u2014 \u0627\u0636\u063A\u0637\u064A \u062A\u0643\u062A\u0628\u064A"
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "fm-grid", children: [
         TILES.map((t) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { type: "button", className: "fm-tile", onClick: () => go2(t.id), children: [
@@ -13366,6 +13563,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       screen === "mood" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Card, { title: "\u0645\u0632\u0627\u062C\u064A \u0648\u0637\u0627\u0642\u062A\u064A", hint: "\u0627\u062E\u062A\u0627\u0631\u064A \u0625\u064A\u0645\u0648\u062C\u064A \u0648\u0627\u0643\u062A\u0628\u064A \u0643\u0644\u0645\u062A\u064A\u0646 \u0644\u0648 \u062D\u0627\u0628\u0629.", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Log, { storeKey: "mood.v1", placeholder: "\u0627\u0643\u062A\u0628\u064A \u0647\u0646\u0627 (\u0627\u062E\u062A\u064A\u0627\u0631\u064A)", withMood: true }) }),
       screen === "cure" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(CureJourney, { onHide: none }),
       screen === "goal" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(BigGoal, { history, onHide: none }),
+      screen === "remind" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Reminder, { checkedIn: doneToday > 0 || reflectedToday }),
       screen === "add" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AddToPage, { on: on2, toggle }),
       screen === "tracks" && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
         on2.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("section", { className: "fm-card", children: [
