@@ -12547,7 +12547,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("svg", { viewBox: "0 0 24 22", style: { position: "absolute", left: "0.338em", top: "0.79em", width: "0.4em", transform: "translate(-50%,-50%)" }, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M12 21 C-3 10 3 -1 12 5.5 C21 -1 27 10 12 21Z", fill: h2 }) })
     ] });
   }
-  function WanasLogo({ word = "#d4688c", heart = "var(--ds-page)" }) {
+  function WanasLogo({ word = "#d4688c", heart = "#fff6f8" }) {
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("svg", { viewBox: "43.5 -841.5 2523.9 1115.9", style: { height: "1.05em", display: "inline-block", verticalAlign: "-0.18em" }, role: "img", "aria-label": "\u0648\u0646\u0633", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("g", { transform: "scale(1,-1)", fill: word, children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M1189 0Q1149 0 1108.5 21.0Q1068 42 1035 79Q1004 37 958.5 18.5Q913 0 854 0H734Q719 -126 636.5 -187.5Q554 -249 410 -249H388Q337 -249 294.0 -239.5Q251 -230 216 -213Q142 -176 103.5 -106.5Q65 -37 65 56Q65 110 80.5 165.5Q96 221 123 267H287Q272 207 262.5 153.5Q253 100 253 59Q253 -5 288.0 -48.5Q323 -92 393 -92H406Q477 -92 510.5 -49.0Q544 -6 544 67V424H735V148H805Q857 148 877.0 173.5Q897 199 897 264V424H1089V247Q1089 234 1088.0 221.0Q1087 208 1084 194Q1110 169 1130.5 158.5Q1151 148 1184 148H1247V502H1439V148H1566Q1571 148 1571 144V5Q1571 0 1566 0Z", transform: "translate(0.0,0)" }),
