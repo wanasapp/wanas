@@ -12555,7 +12555,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M-5 0Q-10 0 -10 5V144Q-10 148 -5 148H115V502H304V0Z", transform: "translate(1561.0,0)" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M293 -253Q230 -253 171.0 -235.5Q112 -218 65 -190L134 -58Q180 -87 219.5 -97.0Q259 -107 294 -107Q350 -107 379.5 -79.0Q409 -51 409 -15V0H352Q210 0 139.5 65.0Q69 130 69 236Q69 326 117.5 385.0Q166 444 247.5 473.0Q329 502 428 502H596V11Q596 -111 519.0 -182.0Q442 -253 293 -253ZM407 148V354H383Q328 354 293.5 325.5Q259 297 259 247Q259 198 285.5 173.0Q312 148 368 148Z", transform: "translate(1950.0,0)" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("g", { transform: "scale(1,-1)", fill: word, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M407 148L407 354L383 354Z", transform: "translate(1950.0,0)" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("g", { transform: "scale(1,-1)", fill: word, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M407 148V354H383Q328 354 293.5 325.5Q259 297 259 247Q259 198 285.5 173.0Q312 148 368 148Z", transform: "translate(1950.0,0) translate(333,251) scale(1.09) translate(-333,-251)" }) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M12 21 C-3 10 3 -1 12 5.5 C21 -1 27 10 12 21Z", transform: "translate(2226.8,-302.6) scale(4.687)", fill: heart })
     ] });
   }
