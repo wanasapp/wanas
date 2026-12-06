@@ -1,8 +1,14 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.wanasapp.twa",
-        "sha256_cert_fingerprints": ["EB:40:C3:9C:BA:49:7F:DC:CE:FE:F7:11:59:0F:9E:EC:C4:AC:18:F7:77:4E:C7:D6:B9:B4:52:32:02:3B:62:C0"]
-      }
-    }]
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "io.github.wanasapp.twa",
+   "sha256_cert_fingerprints": [
+    "F3:33:BD:35:BC:70:33:F4:85:76:A1:5D:9D:53:C0:49:23:5C:79:43:D9:76:1C:05:7E:90:A2:29:75:A5:76:F9"
+   ]
+  }
+ }
+]
