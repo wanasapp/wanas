@@ -5891,4 +5891,242 @@ body {
   color: #3b1d33;
   background: #fff;
 }
+.fm-welcome {
+  min-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 8px 12px;
+}
+.fm-welcome-logo {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background:
+    linear-gradient(
+      150deg,
+      #ed7ea1 0%,
+      #d4688c 55%,
+      #b8466c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 58px;
+  box-shadow: 0 14px 34px #d4688c59, 0 2px 8px #b8466c40;
+  margin-bottom: 26px;
+}
+.fm-welcome-logo svg {
+  height: 0.95em;
+}
+.fm-welcome-tag {
+  margin: 0 0 30px;
+  color: #3b1d33;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 2;
+  max-width: 300px;
+}
+.fm-welcome-btn {
+  background: #3b1d33;
+  color: #fff6f8;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 46px;
+  font-size: 20px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 8px 20px #3b1d3344;
+}
+.fm-welcome-btn:active {
+  transform: scale(0.97);
+}
+.fm-welcome-priv {
+  margin: auto 0 4px;
+  padding-top: 34px;
+  color: #8a5a6b;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.fm-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 22px 12px 16px;
+  text-align: center;
+}
+.fm-empty-ic {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background:
+    linear-gradient(
+      150deg,
+      #ffe9ef,
+      #fff7ec);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  box-shadow: 0 6px 16px #d4688c26;
+}
+.fm-empty p {
+  margin: 0;
+  color: #8a5d6b;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 260px;
+}
+.fm-night {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 60;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px #d4688c33;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body.night {
+  background: #241119;
+  color: #f2dee6;
+}
+body.night .fm-card {
+  background: #331a2c;
+}
+body.night .fm-check,
+body.night .fm-row,
+body.night .fm-stats > div,
+body.night .fm-barbox,
+body.night .fm-badge,
+body.night .fm-date,
+body.night .fm-chip,
+body.night .fm-flower,
+body.night .fm-avoid,
+body.night .fm-fold,
+body.night .fm-progress,
+body.night .fm-nav,
+body.night .fm-day,
+body.night .fm-tile-add {
+  background: #40223a;
+  color: #f2dee6;
+}
+body.night .fm-check[aria-pressed=true],
+body.night .fm-chip[aria-pressed=true] {
+  background: #5a2c49;
+}
+body.night .fm-chip[aria-pressed=true] {
+  background: #b8466c;
+  border-color: #b8466c;
+  color: #fff;
+}
+body.night h1,
+body.night h2,
+body.night h3,
+body.night h4,
+body.night p,
+body.night summary,
+body.night label {
+  color: #f2dee6;
+}
+body.night .fm-hint,
+body.night .fm-note,
+body.night .fm-hide {
+  color: #c9a3b0;
+}
+body.night .fm-empty p {
+  color: #c9a3b0;
+}
+body.night .fm-empty-ic {
+  background:
+    linear-gradient(
+      150deg,
+      #40223a,
+      #4a2c3a);
+}
+body.night .fm-wordmark {
+  color: #e89ab8;
+}
+body.night .fm-tagline {
+  color: #f2dee6;
+}
+body.night .fm-quote {
+  background: #3a2333;
+  color: #f2dee6;
+}
+body.night .fm-badge.got {
+  background: #4a2c3a;
+  color: #f2dee6;
+}
+body.night .fm-safe {
+  background: #3a1f2e;
+  border-color: #6b3a50;
+  color: #f0c9d6;
+}
+body.night .fm-today {
+  background:
+    linear-gradient(
+      135deg,
+      #a03a5e,
+      #7c2a48);
+  color: #fff;
+}
+body.night .fm-tile {
+  background:
+    linear-gradient(
+      180deg,
+      #3c2133,
+      #4a2940);
+  box-shadow: 0 3px 0 #5a2c49;
+  color: #f2dee6;
+}
+body.night .fm-back {
+  background: #3a1f2e;
+  color: #e89ab8;
+}
+body.night .fm-night {
+  background: #40223a;
+  box-shadow: 0 4px 14px #00000055;
+}
+body.night .fm-day.l1 {
+  background: #5a2c49;
+}
+body.night .fm-day.l2 {
+  background: #a8537a;
+}
+body.night .fm-welcome-tag {
+  color: #f2dee6;
+}
+body.night .fm-welcome-priv {
+  color: #b98a9b;
+}
+body.night .fm-welcome-btn {
+  background: #b8466c;
+  box-shadow: 0 8px 20px #00000066;
+}
+body.night .fm-text,
+body.night small {
+  color: #e8c9d5;
+}
+body.night .file-card {
+  background: #241119;
+}
+body.night .fm-share-modal {
+  background: #331a2c;
+  color: #f2dee6;
+}
+body.night .fm-onb-t,
+body.night .fm-onb-b {
+  color: #f2dee6;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/

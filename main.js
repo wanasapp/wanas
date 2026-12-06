@@ -12706,6 +12706,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [draft, setDraft] = (0, import_react30.useState)("");
     const [editing, setEditing] = (0, import_react30.useState)(false);
     const name = DEMO_NAME || stored;
+    const h2 = (/* @__PURE__ */ new Date()).getHours();
+    const hi = h2 < 5 ? "\u0644\u064A\u0644\u0629 \u0647\u0627\u062F\u064A\u0629 \u0639\u0644\u064A\u0643\u064A" : h2 < 12 ? "\u0635\u0628\u0627\u062D \u0627\u0644\u0641\u0644" : h2 < 17 ? "\u0646\u0647\u0627\u0631\u0643 \u0633\u0639\u064A\u062F" : h2 < 22 ? "\u0645\u0633\u0627\u0621 \u0627\u0644\u0641\u0644" : "\u0644\u064A\u0644\u0629 \u0647\u0627\u062F\u064A\u0629 \u0639\u0644\u064A\u0643\u064A";
     const save = () => {
       const t = draft.trim().slice(0, 30);
       if (!saved.ready || !t) return;
@@ -12715,7 +12717,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     };
     if (name && !editing) return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("section", { className: "fm-card fm-greet", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("h2", { children: [
-        "\u0623\u0647\u0644\u0627 \u064A\u0627 ",
+        hi,
+        " \u064A\u0627 ",
         name,
         " \u{1F338}"
       ] }),
@@ -12972,7 +12975,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           e2.date
         ] })
       ] }) }, e2.w)),
-      entries.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: "\u0627\u062E\u062A\u0627\u0631\u064A \u0645\u0631\u0629 \u0641\u064A \u0627\u0644\u0623\u0633\u0628\u0648\u0639\u060C \u0648\u0647\u062A\u0634\u0648\u0641\u064A \u062A\u0642\u062F\u0645\u0643 \u0647\u0646\u0627." })
+      entries.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(EmptyNote, { icon: "\u{1F338}", children: "\u0644\u0633\u0647 \u0645\u0641\u064A\u0634 \u0645\u062A\u0627\u0628\u0639\u0629 \u0647\u0646\u0627. \u0627\u062E\u062A\u0627\u0631\u064A \u0645\u0631\u0629 \u0641\u064A \u0627\u0644\u0623\u0633\u0628\u0648\u0639\u060C \u0648\u0623\u0648\u0644 \u062E\u0637\u0648\u0629 \u0647\u062A\u0638\u0647\u0631 \u0647\u0646\u0627." })
     ] });
   }
   function EmotionalEating() {
@@ -13088,7 +13091,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "fm-del", "aria-label": "\u062D\u0630\u0641", onClick: () => saved.ready && setEntries(entries.filter((x2) => x2.id !== e2.id)), children: "\xD7" })
       ] }, e2.id)),
-      entries.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: "\u0644\u0633\u0647 \u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629. \u0623\u0648\u0644 \u0633\u0637\u0631 \u0647\u064A\u0628\u0627\u0646 \u0647\u0646\u0627." })
+      entries.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(EmptyNote, { icon: "\u{1F331}", children: "\u0644\u0633\u0647 \u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629. \u0623\u0648\u0644 \u0633\u0637\u0631 \u0647\u064A\u0628\u0627\u0646 \u0647\u0646\u0627." })
     ] });
   }
   var CJ_TYPES = ["\u062A\u0643\u064A\u0633", "\u0645\u0642\u0627\u0648\u0645\u0629 \u0625\u0646\u0633\u0648\u0644\u064A\u0646", "\u063A\u062F\u0629 \u062F\u0631\u0642\u064A\u0629", "\u0631\u062D\u0644\u0629 \u0635\u062D\u064A\u0629 \u0639\u0627\u0645\u0629"];
@@ -13174,6 +13177,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("details", { className: "fm-fold", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("summary", { children: title }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "fm-fold-b", children })
+    ] });
+  }
+  function EmptyNote({ icon = "\u{1F331}", children }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "fm-empty", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "fm-empty-ic", "aria-hidden": "true", children: icon }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { children })
     ] });
   }
   function CureJourney({ onHide }) {
@@ -13466,6 +13475,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const history = DEMO ? { ...demoHistory(), [dayKey()]: 3 } : stored;
     const [on2, setOn, onSaved] = yl("extras.v1", []);
     const [screen, setScreen] = (0, import_react30.useState)("home");
+    const [entered, setEntered] = (0, import_react30.useState)(false);
+    const [night, setNight] = yl("night.v1", false);
+    (0, import_react30.useEffect)(() => {
+      try {
+        document.body.classList.toggle("night", !!night);
+      } catch (e2) {
+      }
+    }, [night]);
+    const nightBtn = /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "fm-night", "aria-label": night ? "\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0646\u0647\u0627\u0631\u064A" : "\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064A\u0644\u064A", title: night ? "\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0646\u0647\u0627\u0631\u064A" : "\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064A\u0644\u064A", onClick: () => setNight(!night), children: night ? "\u2600\uFE0F" : "\u{1F319}" });
     const [onb, setOnb] = yl("onboard.v1", "");
     const [rem] = yl("remind.v1", { on: false, time: "14:00" });
     const [reflects] = yl("reflect.v1", []);
@@ -13514,7 +13532,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       return () => clearInterval(t);
     }, [rem.on, rem.time, history, reflectedToday]);
     const foot = /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: "\u062F\u064A \u0623\u062F\u0627\u0629 \u0645\u062A\u0627\u0628\u0639\u0629 \u0634\u062E\u0635\u064A\u0629 \u0645\u0634 \u0628\u062F\u064A\u0644 \u0639\u0646 \u0627\u0644\u062F\u0643\u062A\u0648\u0631\u0629\u060C \u0648\u062E\u0637\u0629 \u062F\u0643\u062A\u0648\u0631\u062A\u0643 \u0647\u064A \u0627\u0644\u0623\u0633\u0627\u0633. \u0628\u064A\u0627\u0646\u0627\u062A\u0643 \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643\u060C \u0645\u062D\u062F\u0634 \u064A\u0634\u0648\u0641\u0647\u0627 \u063A\u064A\u0631\u0643." });
+    if (!entered) return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(cu, { lang: "ar", dir: "rtl", children: [
+      nightBtn,
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "fm-welcome", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "fm-welcome-logo", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(WanasLogo, { word: "#ffffff", heart: "#ffffff" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-welcome-tag", children: "\u0635\u062D\u0628\u062A\u064A \u0639\u0644\u0645\u062A\u0646\u064A \u064A\u0639\u0646\u064A \u0625\u064A\u0647 \u0648\u0646\u0633\u060C \u0641\u0639\u0645\u0644\u062A \u0648\u0646\u0633 \u0644\u0631\u062D\u0644\u062A\u0643" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "fm-welcome-btn", onClick: () => setEntered(true), children: "\u064A\u0644\u0627 \u0646\u0628\u062F\u0623 \u{1F338}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-welcome-priv", children: "\u0628\u064A\u0627\u0646\u0627\u062A\u0643 \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643\u060C \u0645\u062D\u062F\u0634 \u064A\u0634\u0648\u0641\u0647\u0627 \u063A\u064A\u0631\u0643" })
+      ] })
+    ] });
     if (screen === "home") return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(cu, { lang: "ar", dir: "rtl", children: [
+      nightBtn,
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("header", { className: "fm-hero", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h1", { className: "fm-wordmark", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(WanasLogo, {}) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-tagline", children: "\u0635\u062D\u0628\u062A\u064A \u0639\u0644\u0645\u062A\u0646\u064A \u064A\u0639\u0646\u064A \u0625\u064A\u0647 \u0648\u0646\u0633\u060C \u0641\u0639\u0645\u0644\u062A \u0648\u0646\u0633 \u0644\u0631\u062D\u0644\u062A\u0643" })
@@ -13557,6 +13585,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       onb !== "1" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Onboarding, { onDone: () => setOnb("1") })
     ] });
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(cu, { lang: "ar", dir: "rtl", children: [
+      nightBtn,
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "fm-back", onClick: () => go2("home"), children: "\u2039 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629" }),
       screen === "habits" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Card, { title: "\u0639\u0627\u062F\u0627\u062A\u064A \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647", hint: "\u0628\u062A\u0628\u062F\u0623 \u0645\u0646 \u062C\u062F\u064A\u062F \u0643\u0644 \u064A\u0648\u0645.", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Habits, { history, setHistory }) }),
       screen === "journey" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Journey, { history }),
@@ -13568,7 +13597,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       screen === "tracks" && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
         on2.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("section", { className: "fm-card", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h2", { children: "\u062A\u0631\u0627\u0643\u0627\u062A\u064A \u0627\u0644\u0635\u063A\u064A\u0631\u0629 \u2728" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-hint", children: '\u0644\u0633\u0647 \u0645\u0641\u064A\u0634 \u062A\u0631\u0627\u0643\u0627\u062A. \u0627\u062E\u062A\u0627\u0631\u064A \u0627\u0644\u0644\u064A \u062A\u062D\u0628\u064A\u0647 \u0645\u0646 "\u0623\u0636\u064A\u0641\u064A \u0644\u0635\u0641\u062D\u062A\u0643".' }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(EmptyNote, { icon: "\u2728", children: '\u0644\u0633\u0647 \u0645\u0641\u064A\u0634 \u062A\u0631\u0627\u0643\u0627\u062A. \u0627\u062E\u062A\u0627\u0631\u064A \u0627\u0644\u0644\u064A \u062A\u062D\u0628\u064A\u0647 \u0645\u0646 "\u0623\u0636\u064A\u0641\u064A \u0644\u0635\u0641\u062D\u062A\u0643".' }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ne2, { variant: "primary", onClick: () => go2("add"), children: "\u0623\u0636\u064A\u0641\u064A \u062A\u0631\u0627\u0643" })
         ] }),
         show("skin") && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Card, { fold: true, title: "\u0645\u0633\u0627\u0631 \u0627\u0644\u0628\u0634\u0631\u0629 \u2728", hint: "\u0631\u0648\u062A\u064A\u0646 \u0643\u0644 \u064A\u0648\u0645\u060C \u0648\u0633\u0624\u0627\u0644 \u0645\u0631\u0629 \u0641\u064A \u0627\u0644\u0623\u0633\u0628\u0648\u0639.", onHide: hide("skin"), children: [
