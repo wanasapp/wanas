@@ -12547,6 +12547,75 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("svg", { viewBox: "0 0 24 22", style: { position: "absolute", left: "0.338em", top: "0.79em", width: "0.4em", transform: "translate(-50%,-50%)" }, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M12 21 C-3 10 3 -1 12 5.5 C21 -1 27 10 12 21Z", fill: h2 }) })
     ] });
   }
+  function WanasLogo({ word = "#d4688c", heart = "var(--ds-page)" }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("svg", { viewBox: "43.5 -841.5 2523.9 1115.9", style: { height: "1.05em", display: "inline-block", verticalAlign: "-0.18em" }, role: "img", "aria-label": "\u0648\u0646\u0633", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("g", { transform: "scale(1,-1)", fill: word, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M1189 0Q1149 0 1108.5 21.0Q1068 42 1035 79Q1004 37 958.5 18.5Q913 0 854 0H734Q719 -126 636.5 -187.5Q554 -249 410 -249H388Q337 -249 294.0 -239.5Q251 -230 216 -213Q142 -176 103.5 -106.5Q65 -37 65 56Q65 110 80.5 165.5Q96 221 123 267H287Q272 207 262.5 153.5Q253 100 253 59Q253 -5 288.0 -48.5Q323 -92 393 -92H406Q477 -92 510.5 -49.0Q544 -6 544 67V424H735V148H805Q857 148 877.0 173.5Q897 199 897 264V424H1089V247Q1089 234 1088.0 221.0Q1087 208 1084 194Q1110 169 1130.5 158.5Q1151 148 1184 148H1247V502H1439V148H1566Q1571 148 1571 144V5Q1571 0 1566 0Z", transform: "translate(0.0,0)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M1 577Q-35 577 -56.5 600.5Q-78 624 -78 662Q-78 702 -57.5 724.5Q-37 747 1 747Q37 747 58.0 725.0Q79 703 79 662Q79 622 57.5 599.5Q36 577 1 577Z", transform: "translate(1767.0,0)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M-5 0Q-10 0 -10 5V144Q-10 148 -5 148H115V502H304V0Z", transform: "translate(1561.0,0)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M293 -253Q230 -253 171.0 -235.5Q112 -218 65 -190L134 -58Q180 -87 219.5 -97.0Q259 -107 294 -107Q350 -107 379.5 -79.0Q409 -51 409 -15V0H352Q210 0 139.5 65.0Q69 130 69 236Q69 326 117.5 385.0Q166 444 247.5 473.0Q329 502 428 502H596V11Q596 -111 519.0 -182.0Q442 -253 293 -253ZM407 148V354H383Q328 354 293.5 325.5Q259 297 259 247Q259 198 285.5 173.0Q312 148 368 148Z", transform: "translate(1950.0,0)" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("g", { transform: "scale(1,-1)", fill: word, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M407 148L407 354L383 354Z", transform: "translate(1950.0,0)" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M12 21 C-3 10 3 -1 12 5.5 C21 -1 27 10 12 21Z", transform: "translate(2226.8,-302.6) scale(4.687)", fill: heart })
+    ] });
+  }
+  var SHARE_CARDS = [
+    { src: "cards/share-01.png", text: "\u062E\u0637\u0648\u0629 \u0635\u063A\u064A\u0631\u0629 \u0643\u0644 \u064A\u0648\u0645\u060C \u0648\u0625\u0646\u062A\u064A \u0639\u0627\u0645\u0644\u0629 \u0641\u0631\u0642 \u0623\u0643\u062A\u0631 \u0645\u0645\u0627 \u062A\u062A\u062E\u064A\u0644\u064A." },
+    { src: "cards/share-02.png", text: "\u0645\u0634 \u0644\u0627\u0632\u0645 \u062A\u0643\u0648\u0646\u064A \u0645\u062B\u0627\u0644\u064A\u0629\u060C \u0644\u0627\u0632\u0645 \u0628\u0633 \u062A\u0641\u062A\u0643\u0631\u064A \u0625\u0646\u0643 \u0628\u062A\u0633\u062A\u0627\u0647\u0644\u064A \u0627\u0644\u0627\u0647\u062A\u0645\u0627\u0645." },
+    { src: "cards/share-03.png", text: "\u064A\u0648\u0645 \u0645\u0634 \u0643\u0627\u0645\u0644 \u0623\u062D\u0633\u0646 \u0645\u0646 \u0645\u0641\u064A\u0634. \u0643\u0645\u0644\u064A \u0639\u0644\u0649 \u0645\u0647\u0644\u0643." },
+    { src: "cards/share-04.png", text: "\u0623\u0646\u0627 \u0634\u0627\u064A\u0641\u0629 \u0645\u062C\u0647\u0648\u062F\u0643\u060C \u062D\u062A\u0649 \u0644\u0648 \u0627\u0644\u0646\u062A\u064A\u062C\u0629 \u0644\u0633\u0647 \u0635\u063A\u064A\u0631\u0629." },
+    { src: "cards/share-05.png", text: "\u062C\u0633\u0645\u0643 \u0645\u062D\u062A\u0627\u062C \u0635\u0627\u062D\u0628\u062A\u0647 \u0645\u0634 \u0631\u0642\u064A\u0628\u0647. \u0643\u0648\u0646\u064A \u0644\u0637\u064A\u0641\u0629 \u0645\u0639\u0627\u0647." },
+    { src: "cards/share-06.png", text: "\u0627\u0641\u0631\u062D\u064A \u0628\u0627\u0644\u062E\u0637\u0648\u0629 \u0627\u0644\u0644\u064A \u0639\u0645\u0644\u062A\u064A\u0647\u0627 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647\u060C \u0645\u0634 \u0628\u0633 \u0627\u0644\u0644\u064A \u0644\u0633\u0647 \u0642\u062F\u0627\u0645\u0643." },
+    { src: "cards/share-07.png", text: "\u0644\u0645\u0627 \u062A\u0639\u0628\u064A\u060C \u0627\u0641\u062A\u0643\u0631\u064A \u0625\u0646 \u0641\u064A \u062D\u062F \u0648\u0627\u062E\u062F \u0628\u0627\u0644\u0647 \u0648\u0628\u064A\u0634\u062C\u0639\u0643 \u0645\u0646 \u0628\u0639\u064A\u062F." },
+    { src: "cards/share-08.png", text: "\u0627\u0644\u062A\u0642\u062F\u0645 \u0627\u0644\u0628\u0637\u064A\u0621 \u062A\u0642\u062F\u0645 \u0628\u0631\u0636\u0647\u060C \u0648\u0625\u062D\u0646\u0627 \u0645\u0627\u0634\u064A\u064A\u0646 \u0645\u0639\u0627\u0643\u064A \u062E\u0637\u0648\u0629 \u062E\u0637\u0648\u0629." },
+    { src: "cards/share-09.png", text: "\u062E\u062F\u064A \u0648\u0642\u062A\u0643. \u0627\u0644\u0631\u062D\u0644\u0629 \u062F\u064A \u0644\u064A\u0643\u064A \u0625\u0646\u062A\u064A\u060C \u0648\u0645\u0641\u064A\u0634 \u0633\u0628\u0627\u0642." },
+    { src: "cards/share-10.png", text: "\u0643\u0644 \u064A\u0648\u0645 \u0628\u062A\u062E\u062A\u0627\u0631\u064A \u0641\u064A\u0647 \u0646\u0641\u0633\u0643 \u062F\u0647 \u0627\u0646\u062A\u0635\u0627\u0631\u060C \u0648\u064A\u0633\u062A\u0627\u0647\u0644 \u064A\u062A\u0642\u0627\u0644." }
+  ];
+  var APP_URL = "https://wanasapp.github.io/wanas/";
+  function ShareWanas() {
+    const dayIdx = Math.floor(Date.now() / 864e5) % SHARE_CARDS.length;
+    const [offset, setOffset] = (0, import_react30.useState)(0);
+    const [shared, setShared] = (0, import_react30.useState)(false);
+    const card = SHARE_CARDS[(dayIdx + offset) % SHARE_CARDS.length];
+    const share = async () => {
+      setShared(false);
+      const nav = navigator;
+      try {
+        const blob = await (await fetch(card.src)).blob();
+        const file = new File([blob], "wanas-card.png", { type: "image/png" });
+        if (nav.canShare && nav.canShare({ files: [file] })) {
+          await nav.share({ files: [file], text: card.text, title: "\u0648\u0646\u0633" });
+          setShared(true);
+          return;
+        }
+      } catch (e2) {
+      }
+      try {
+        if (nav.share) {
+          await nav.share({ title: "\u0648\u0646\u0633", text: card.text + "\n" + APP_URL });
+          setShared(true);
+        }
+      } catch (e2) {
+      }
+    };
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("section", { className: "fm-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h2", { children: "\u0643\u0648\u0646\u064A \u0648\u0646\u0633 \u0644\u062D\u062F \u{1F48C}" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-hint", children: "\u0643\u0627\u0631\u062A \u062A\u0634\u062C\u064A\u0639 \u062C\u062F\u064A\u062F \u0643\u0644 \u064A\u0648\u0645\u060C \u0627\u0628\u0639\u062A\u064A\u0647 \u0644\u0635\u0627\u062D\u0628\u062A\u0643 \u0623\u0648 \u0644\u062D\u062F \u064A\u062D\u062A\u0627\u062C\u0647." }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "fm-share-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("img", { className: "fm-share-img", src: card.src, alt: "\u0643\u0627\u0631\u062A \u062A\u0634\u062C\u064A\u0639 \u0645\u0646 \u0648\u0646\u0633" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "fm-share-btns", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ne2, { variant: "primary", onClick: share, children: "\u0634\u0627\u0631\u0643\u064A \u0643\u0627\u0631\u062A \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ne2, { variant: "ghost", compact: true, onClick: () => {
+            setOffset((o) => o + 1);
+            setShared(false);
+          }, children: "\u0643\u0627\u0631\u062A \u062A\u0627\u0646\u064A" })
+        ] })
+      ] }),
+      shared && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: "\u0627\u062A\u0628\u0639\u062A \u{1F338}" })
+    ] });
+  }
+  var STANDALONE = typeof window !== "undefined" && !!window.wanasStandalone;
+  var SAVE_NOTE = "\u0628\u064A\u0627\u0646\u0627\u062A\u0643 \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643\u060C \u0645\u062D\u062F\u0634 \u064A\u0634\u0648\u0641\u0647\u0627 \u063A\u064A\u0631\u0643";
   var DEMO_NAME = "";
   function Greeting() {
     const [stored, setName, saved] = yl("name.v1", "");
@@ -12579,7 +12648,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Kc, { label: "\u0627\u0633\u0645\u0643 \u0625\u064A\u0647\u061F", value: draft, onChange: setDraft }) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ne2, { variant: "primary", onClick: save, children: "\u062D\u0641\u0638" })
       ] }),
-      saved.message && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: saved.message })
+      STANDALONE && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: SAVE_NOTE })
     ] });
   }
   var DEMO_GOAL = DEMO ? { text: "\u0623\u0648\u0635\u0644 \u0644\u0648\u0632\u0646 \u0623\u062D\u0633 \u0641\u064A\u0647 \u0628\u062E\u0641\u0629 \u0648\u0631\u0627\u062D\u0629", start: (() => {
@@ -12630,8 +12699,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ne2, { variant: "primary", onClick: save, children: "\u062D\u0641\u0638 \u0647\u062F\u0641\u064A" })
         ] }),
-        err && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", role: "alert", children: err }),
-        saved.message && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: saved.message })
+        err && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", role: "alert", children: err })
       ] })
     ] });
     const start = parseKey(goal.start), end = parseKey(goal.target), now = parseKey(dayKey());
@@ -12793,8 +12861,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         " \u0645\u0646 ",
         ar2(items.length),
         " ",
-        period === "day" ? "\u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647" : "\u0627\u0644\u0623\u0633\u0628\u0648\u0639 \u062F\u0647",
-        saved.message ? ` \xB7 ${saved.message}` : ""
+        period === "day" ? "\u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647" : "\u0627\u0644\u0623\u0633\u0628\u0648\u0639 \u062F\u0647"
       ] })
     ] });
   }
@@ -12821,8 +12888,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           e2.date
         ] })
       ] }) }, e2.w)),
-      entries.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: "\u0627\u062E\u062A\u0627\u0631\u064A \u0645\u0631\u0629 \u0641\u064A \u0627\u0644\u0623\u0633\u0628\u0648\u0639\u060C \u0648\u0647\u062A\u0634\u0648\u0641\u064A \u062A\u0642\u062F\u0645\u0643 \u0647\u0646\u0627." }),
-      saved.message && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: saved.message })
+      entries.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: "\u0627\u062E\u062A\u0627\u0631\u064A \u0645\u0631\u0629 \u0641\u064A \u0627\u0644\u0623\u0633\u0628\u0648\u0639\u060C \u0648\u0647\u062A\u0634\u0648\u0641\u064A \u062A\u0642\u062F\u0645\u0643 \u0647\u0646\u0627." })
     ] });
   }
   function EmotionalEating() {
@@ -12859,8 +12925,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           e2.date
         ] })
       ] }) }, e2.id)),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: "\u0645\u0641\u064A\u0634 \u063A\u0644\u0637 \u0647\u0646\u0627. \u0627\u0644\u0641\u0643\u0631\u0629 \u0625\u0646\u0643 \u062A\u0644\u0627\u062D\u0638\u064A \u0625\u062D\u0633\u0627\u0633\u0643 \u0627\u0644\u0623\u0648\u0644. \u0643\u0644 \u0645\u0631\u0629 \u0628\u062A\u0633\u062C\u0644\u064A \u0641\u064A\u0647\u0627 \u0628\u062A\u0642\u0631\u0628\u064A \u0645\u0646\u0647." }),
-      saved.message && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: saved.message })
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: "\u0645\u0641\u064A\u0634 \u063A\u0644\u0637 \u0647\u0646\u0627. \u0627\u0644\u0641\u0643\u0631\u0629 \u0625\u0646\u0643 \u062A\u0644\u0627\u062D\u0638\u064A \u0625\u062D\u0633\u0627\u0633\u0643 \u0627\u0644\u0623\u0648\u0644. \u0643\u0644 \u0645\u0631\u0629 \u0628\u062A\u0633\u062C\u0644\u064A \u0641\u064A\u0647\u0627 \u0628\u062A\u0642\u0631\u0628\u064A \u0645\u0646\u0647." })
     ] });
   }
   function Checklist({ storeKey, items, daily }) {
@@ -12879,8 +12944,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "fm-note", children: [
         done.length,
         " \u0645\u0646 ",
-        items.length,
-        saved.message ? ` \xB7 ${saved.message}` : ""
+        items.length
       ] })
     ] });
   }
@@ -12907,8 +12971,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "fm-note", children: [
         ar2(shown.length),
         " \u0645\u0646 ",
-        ar2(HABITS.length),
-        saved.message ? ` \xB7 ${saved.message}` : ""
+        ar2(HABITS.length)
       ] })
     ] });
   }
@@ -12940,8 +13003,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "fm-del", "aria-label": "\u062D\u0630\u0641", onClick: () => saved.ready && setEntries(entries.filter((x2) => x2.id !== e2.id)), children: "\xD7" })
       ] }, e2.id)),
-      entries.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: "\u0644\u0633\u0647 \u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629. \u0623\u0648\u0644 \u0633\u0637\u0631 \u0647\u064A\u0628\u0627\u0646 \u0647\u0646\u0627." }),
-      saved.message && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: saved.message })
+      entries.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: "\u0644\u0633\u0647 \u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629. \u0623\u0648\u0644 \u0633\u0637\u0631 \u0647\u064A\u0628\u0627\u0646 \u0647\u0646\u0627." })
     ] });
   }
   var CJ_TYPES = ["\u062A\u0643\u064A\u0633", "\u0645\u0642\u0627\u0648\u0645\u0629 \u0625\u0646\u0633\u0648\u0644\u064A\u0646", "\u063A\u062F\u0629 \u062F\u0631\u0642\u064A\u0629", "\u0631\u062D\u0644\u0629 \u0635\u062D\u064A\u0629 \u0639\u0627\u0645\u0629"];
@@ -13098,8 +13160,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "fm-note", children: [
               "\u064A\u0648\u0645 \u0627\u0644\u0627\u0644\u062A\u0632\u0627\u0645 \u0647\u0648 \u0627\u0644\u0644\u064A \u062A\u0639\u0645\u0644\u064A \u0641\u064A\u0647 \u062D\u0627\u062C\u062A\u064A\u0646 \u0623\u0648 \u0623\u0643\u062A\u0631. \u0648\u0631\u062F\u062A\u0643 \u0628\u062A\u0643\u0628\u0631 \u0645\u0639 \u0643\u0644 \u064A\u0648\u0645: ",
               ar2(good),
-              " \u064A\u0648\u0645.",
-              saved.message ? ` \xB7 ${saved.message}` : ""
+              " \u064A\u0648\u0645."
             ] }),
             hasThy && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: "\u0627\u0644\u0623\u0643\u0644 \u0645\u0634 \u0628\u064A\u063A\u064A\u0631 \u0634\u063A\u0644 \u0627\u0644\u063A\u062F\u0629. \u0623\u0643\u0644 \u0645\u062A\u0648\u0627\u0632\u0646 \u0639\u0627\u062F\u064A \u0643\u0641\u0627\u064A\u0629." })
           ] }) }),
@@ -13220,13 +13281,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const none = () => void 0;
     const st3 = streaks(history);
     const doneToday = history[dayKey()] || 0;
-    const foot = /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: "\u062F\u064A \u0623\u062F\u0627\u0629 \u0645\u062A\u0627\u0628\u0639\u0629 \u0634\u062E\u0635\u064A\u0629 \u0645\u0634 \u0628\u062F\u064A\u0644 \u0639\u0646 \u0627\u0644\u062F\u0643\u062A\u0648\u0631\u0629\u060C \u0648\u062E\u0637\u0629 \u062F\u0643\u062A\u0648\u0631\u062A\u0643 \u0647\u064A \u0627\u0644\u0623\u0633\u0627\u0633. \u0627\u0644\u0644\u064A \u0628\u062A\u0643\u062A\u0628\u064A\u0647 \u0628\u064A\u062A\u062D\u0641\u0638 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643 \u060C \u0648\u0645\u0634 \u0628\u064A\u0638\u0647\u0631 \u0644\u0623\u064A \u062D\u062F \u062A\u0627\u0646\u064A." });
+    const foot = /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: "\u062F\u064A \u0623\u062F\u0627\u0629 \u0645\u062A\u0627\u0628\u0639\u0629 \u0634\u062E\u0635\u064A\u0629 \u0645\u0634 \u0628\u062F\u064A\u0644 \u0639\u0646 \u0627\u0644\u062F\u0643\u062A\u0648\u0631\u0629\u060C \u0648\u062E\u0637\u0629 \u062F\u0643\u062A\u0648\u0631\u062A\u0643 \u0647\u064A \u0627\u0644\u0623\u0633\u0627\u0633. \u0628\u064a\u0627\u0646\u0627\u062a\u0643\u0020\u0645\u062d\u0641\u0648\u0638\u0629\u0020\u0639\u0644\u0649\u0020\u062c\u0647\u0627\u0632\u0643\u060c\u0020\u0645\u062d\u062f\u0634\u0020\u064a\u0634\u0648\u0641\u0647\u0627\u0020\u063a\u064a\u0631\u0643\u002e" });
     if (screen === "home") return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(cu, { lang: "ar", dir: "rtl", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("header", { className: "fm-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("h1", { className: "fm-wordmark", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(WanasMark, { w: "#d4688c", h: "#ffffff" }),
-          "\u0646\u0633"
-        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h1", { className: "fm-wordmark", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(WanasLogo, {}) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-tagline", children: "\u0635\u0627\u062D\u0628\u062A\u064A \u0639\u0644\u0645\u062A\u0646\u064A \u064A\u0639\u0646\u064A \u0625\u064A\u0647 \u0648\u0646\u0633\u060C \u0641\u0639\u0645\u0644\u062A \u0648\u0646\u0633 \u0644\u0631\u062D\u0644\u062A\u0643" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Greeting, {}),
@@ -13249,6 +13307,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "fm-tile-t", children: "\u0623\u0636\u064A\u0641\u064A \u0644\u0635\u0641\u062D\u062A\u0643 \u{1F337}" })
         ] })
       ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ShareWanas, {}),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-safe", children: "\u{1F497} \u0644\u0648 \u0638\u0647\u0631 \u0639\u0631\u0636 \u062C\u062F\u064A\u062F \u0623\u0648 \u0634\u062F\u064A\u062F\u060C \u0643\u0644\u0645\u064A \u062F\u0643\u062A\u0648\u0631\u062A\u0643. \u062E\u0637\u0629 \u062F\u0643\u062A\u0648\u0631\u062A\u0643 \u0647\u064A \u0627\u0644\u0623\u0633\u0627\u0633." }),
       foot
     ] });
@@ -13328,7 +13387,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { src: ICON512, sizes: "512x512", type: "image/png", purpose: "maskable" }
     ]
   };
-  addLink("manifest", "data:application/json," + encodeURIComponent(JSON.stringify(manifest)));
+  
   addLink("apple-touch-icon", APPLE180, "180x180");
   addMeta("mobile-web-app-capable", "yes");
   addMeta("apple-mobile-web-app-capable", "yes");

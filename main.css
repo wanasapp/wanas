@@ -5694,4 +5694,25 @@ body {
   font-weight: 600;
   line-height: 1.9;
 }
+.fm-share-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 10px;
+}
+.fm-share-img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px #d4688c33;
+  flex: none;
+}
+.fm-share-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  align-items: stretch;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/

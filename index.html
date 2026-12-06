@@ -20,6 +20,7 @@
 <div id="root"></div>
 <script>
 // Standalone bridge: replaces the Instinct Files shell bridge with device-local storage.
+window.wanasStandalone = true;
 window.instinctFile = Object.freeze({
   initialRoute: decodeURIComponent(location.hash.slice(1) || '/'),
   route: function (p) { try { if (typeof p === 'string' && p.charAt(0) === '/' && p.charAt(1) !== '/') location.hash = p; } catch (e) {} },
