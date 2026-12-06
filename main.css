@@ -5775,4 +5775,38 @@ body {
 body {
   position: relative;
 }
+.fm-onb-modal {
+  text-align: center;
+  padding-top: 40px;
+}
+.fm-onb-e {
+  font-size: 46px;
+  line-height: 1.3;
+}
+.fm-onb-t {
+  margin: 6px 0 4px;
+  color: #3b1d33;
+  font-size: 21px;
+}
+.fm-onb-b {
+  color: #6b3a52;
+  line-height: 1.9;
+  margin: 0 4px 12px;
+  font-size: 15px;
+}
+.fm-onb-dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+.fm-onb-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffd9e4;
+}
+.fm-onb-dots span.on {
+  background: #d4688c;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/

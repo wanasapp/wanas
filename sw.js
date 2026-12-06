@@ -1,4 +1,4 @@
-var CACHE = 'wanas-v7';
+var CACHE = 'wanas-v8';
 var ASSETS = [
   './', 'index.html', 'main.css', 'main.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-180.png',

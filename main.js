@@ -12636,6 +12636,30 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] }) })
     ] });
   }
+  var ONB_STEPS = [
+    { e: "\u{1F338}", t: "\u0623\u0647\u0644\u064B\u0627 \u0628\u064A\u0643\u064A \u0641\u064A \u0648\u0646\u0633", b: "\u0648\u0646\u0633 \u0631\u0641\u064A\u0642\u062A\u0643 \u0641\u064A \u0631\u062D\u0644\u062A\u0643. \u0628\u064A\u0633\u0627\u0639\u062F\u0643 \u062A\u062A\u0627\u0628\u0639\u064A \u064A\u0648\u0645\u0643 \u0628\u0647\u062F\u0648\u0621\u060C \u0645\u0646 \u063A\u064A\u0631 \u0632\u062D\u0645\u0629 \u0648\u0645\u0646 \u063A\u064A\u0631 \u0636\u063A\u0637." },
+    { e: "\u{1F331}", t: "\u0639\u0627\u062F\u0627\u062A\u0643 \u0643\u0644 \u064A\u0648\u0645", b: '\u0645\u0646 "\u0639\u0627\u062F\u0627\u062A\u064A \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647" \u0639\u0644\u0645\u064A \u0639\u0644\u0649 \u0627\u0644\u0644\u064A \u0639\u0645\u0644\u062A\u064A\u0647. \u0643\u0644 \u064A\u0648\u0645 \u0628\u064A\u0628\u062F\u0623 \u0645\u0646 \u062C\u062F\u064A\u062F\u060C \u0648\u0645\u0641\u064A\u0634 \u064A\u0648\u0645 \u0636\u0627\u064A\u0639.' },
+    { e: "\u{1F497}", t: "\u0631\u062D\u0644\u062A\u0643 \u0648\u0645\u0632\u0627\u062C\u0643", b: "\u0633\u062C\u0644\u064A \u0645\u0632\u0627\u062C\u0643 \u0648\u0637\u0627\u0642\u062A\u0643\u060C \u0648\u062A\u0627\u0628\u0639\u064A \u0631\u062D\u0644\u0629 \u0627\u0644\u0639\u0644\u0627\u062C \u0648\u0627\u0644\u0647\u062F\u0641 \u0627\u0644\u0643\u0628\u064A\u0631 \u062E\u0637\u0648\u0629 \u062E\u0637\u0648\u0629." },
+    { e: "\u{1F337}", t: "\u0635\u0641\u062D\u062A\u0643 \u0639\u0644\u0649 \u0645\u0632\u0627\u062C\u0643", b: '\u0645\u0646 "\u0623\u0636\u064A\u0641\u064A \u0644\u0635\u0641\u062D\u062A\u0643" \u0627\u062E\u062A\u0627\u0631\u064A \u062A\u0631\u0627\u0643\u0627\u062A \u0632\u064A \u0627\u0644\u0628\u0634\u0631\u0629 \u0648\u0627\u0644\u0634\u0639\u0631 \u0648\u0627\u0644\u062F\u0648\u0631\u0629\u060C \u0648\u0634\u064A\u0644\u064A \u0627\u0644\u0644\u064A \u0645\u0634 \u0645\u062D\u062A\u0627\u062C\u0627\u0647.' },
+    { e: "\u{1F90D}", t: "\u062E\u0635\u0648\u0635\u064A\u062A\u0643 \u0623\u0648\u0644\u064B\u0627", b: "__PRIV__" }
+  ];
+  function Onboarding({ onDone }) {
+    const [i, setI] = (0, import_react30.useState)(0);
+    const s = ONB_STEPS[i];
+    const body = s.b === "__PRIV__" ? (STANDALONE ? "\u0643\u0644 \u0627\u0644\u0644\u064A \u062A\u0643\u062A\u0628\u064A\u0647 \u0628\u064A\u062A\u062D\u0641\u0638 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643 \u0627\u0646\u062A\u064A \u0628\u0633\u060C \u0645\u062D\u062F\u0634 \u064A\u0634\u0648\u0641\u0647." : "\u0643\u0644 \u0627\u0644\u0644\u064A \u062A\u0643\u062A\u0628\u064A\u0647 \u0645\u062D\u0641\u0648\u0638 \u0644\u064A\u0643\u064A \u0627\u0646\u062A\u064A \u0628\u0633\u060C \u0648\u0645\u0634 \u0628\u064A\u0638\u0647\u0631 \u0644\u0623\u064A \u062D\u062F \u062A\u0627\u0646\u064A.") + " \u0648\u062E\u0637\u0629 \u062F\u0643\u062A\u0648\u0631\u062A\u0643 \u0647\u064A \u0627\u0644\u0623\u0633\u0627\u0633 \u062F\u0627\u064A\u0645\u064B\u0627." : s.b;
+    const last = i === ONB_STEPS.length - 1;
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "fm-share-overlay", role: "dialog", "aria-modal": "true", "aria-label": "\u062C\u0648\u0644\u0629 \u0633\u0631\u064A\u0639\u0629 \u0641\u064A \u0648\u0646\u0633", onClick: onDone, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "fm-share-modal fm-onb-modal", onClick: (e2) => e2.stopPropagation(), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "fm-share-close", onClick: onDone, "aria-label": "\u062A\u062E\u0637\u064A", children: "\xD7" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "fm-onb-e", "aria-hidden": "true", children: s.e }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h2", { className: "fm-onb-t", children: s.t }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-onb-b", children: body }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "fm-onb-dots", "aria-hidden": "true", children: ONB_STEPS.map((_2, d) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: d === i ? "on" : "" }, d)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "fm-share-modalbtns", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ne2, { variant: "primary", onClick: () => last ? onDone() : setI(i + 1), children: last ? "\u064A\u0644\u0627 \u0646\u0628\u062F\u0623 \u{1F338}" : "\u0627\u0644\u062A\u0627\u0644\u064A" }),
+        !last && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ne2, { variant: "ghost", compact: true, onClick: onDone, children: "\u062A\u062E\u0637\u064A" })
+      ] })
+    ] }) });
+  }
   var STANDALONE = typeof window !== "undefined" && !!window.wanasStandalone;
   var SAVE_NOTE = "\u0628\u064A\u0627\u0646\u0627\u062A\u0643 \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643\u060C \u0645\u062D\u062F\u0634 \u064A\u0634\u0648\u0641\u0647\u0627 \u063A\u064A\u0631\u0643";
   var DEMO_NAME = "";
@@ -13288,6 +13312,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const history = DEMO ? { ...demoHistory(), [dayKey()]: 3 } : stored;
     const [on2, setOn, onSaved] = yl("extras.v1", []);
     const [screen, setScreen] = (0, import_react30.useState)("home");
+    const [onb, setOnb] = yl("onboard.v1", "");
     const go2 = (s) => {
       setScreen(s);
       try {
@@ -13303,7 +13328,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const none = () => void 0;
     const st3 = streaks(history);
     const doneToday = history[dayKey()] || 0;
-    const foot = /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: "\u062F\u064A \u0623\u062F\u0627\u0629 \u0645\u062A\u0627\u0628\u0639\u0629 \u0634\u062E\u0635\u064A\u0629 \u0645\u0634 \u0628\u062F\u064A\u0644 \u0639\u0646 \u0627\u0644\u062F\u0643\u062A\u0648\u0631\u0629\u060C \u0648\u062E\u0637\u0629 \u062F\u0643\u062A\u0648\u0631\u062A\u0643 \u0647\u064A \u0627\u0644\u0623\u0633\u0627\u0633. \u0628\u064a\u0627\u0646\u0627\u062a\u0643\u0020\u0645\u062d\u0641\u0648\u0638\u0629\u0020\u0639\u0644\u0649\u0020\u062c\u0647\u0627\u0632\u0643\u060c\u0020\u0645\u062d\u062f\u0634\u0020\u064a\u0634\u0648\u0641\u0647\u0627\u0020\u063a\u064a\u0631\u0643\u002e" });
+    const foot = /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-note", children: "\u062F\u064A \u0623\u062F\u0627\u0629 \u0645\u062A\u0627\u0628\u0639\u0629 \u0634\u062E\u0635\u064A\u0629 \u0645\u0634 \u0628\u062F\u064A\u0644 \u0639\u0646 \u0627\u0644\u062F\u0643\u062A\u0648\u0631\u0629\u060C \u0648\u062E\u0637\u0629 \u062F\u0643\u062A\u0648\u0631\u062A\u0643 \u0647\u064A \u0627\u0644\u0623\u0633\u0627\u0633. \u0628\u064A\u0627\u0646\u0627\u062A\u0643 \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643\u060C \u0645\u062D\u062F\u0634 \u064A\u0634\u0648\u0641\u0647\u0627 \u063A\u064A\u0631\u0643." });
     if (screen === "home") return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(cu, { lang: "ar", dir: "rtl", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("header", { className: "fm-hero", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h1", { className: "fm-wordmark", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(WanasLogo, {}) }),
@@ -13331,7 +13356,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ShareWanas, {}),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "fm-safe", children: "\u{1F497} \u0644\u0648 \u0638\u0647\u0631 \u0639\u0631\u0636 \u062C\u062F\u064A\u062F \u0623\u0648 \u0634\u062F\u064A\u062F\u060C \u0643\u0644\u0645\u064A \u062F\u0643\u062A\u0648\u0631\u062A\u0643. \u062E\u0637\u0629 \u062F\u0643\u062A\u0648\u0631\u062A\u0643 \u0647\u064A \u0627\u0644\u0623\u0633\u0627\u0633." }),
-      foot
+      foot,
+      onb !== "1" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Onboarding, { onDone: () => setOnb("1") })
     ] });
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(cu, { lang: "ar", dir: "rtl", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "fm-back", onClick: () => go2("home"), children: "\u2039 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629" }),
@@ -13371,9 +13397,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/main.tsx
   var import_jsx_runtime28 = __toESM(require_jsx_runtime());
   var ORIGIN = "";
-  var ICON512 = ORIGIN + "/icons/icon-512.png";
-  var ICON192 = ORIGIN + "/icons/icon-192.png";
-  var APPLE180 = ORIGIN + "/icons/apple-180.png";
+  var ICON512 = ORIGIN + "icons/icon-512.png";
+  var ICON192 = ORIGIN + "icons/icon-192.png";
+  var APPLE180 = ORIGIN + "icons/apple-180.png";
   function addMeta(name, content) {
     let m = document.querySelector(`meta[name="${name}"]`);
     if (!m) {
@@ -13409,7 +13435,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { src: ICON512, sizes: "512x512", type: "image/png", purpose: "maskable" }
     ]
   };
-  
+  addLink("manifest", "data:application/manifest+json," + encodeURIComponent(JSON.stringify(manifest)));
   addLink("apple-touch-icon", APPLE180, "180x180");
   addMeta("mobile-web-app-capable", "yes");
   addMeta("apple-mobile-web-app-capable", "yes");
