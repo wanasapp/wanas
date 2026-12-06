@@ -6129,4 +6129,38 @@ body.night .fm-onb-t,
 body.night .fm-onb-b {
   color: #f2dee6;
 }
+body.night .fm-streak {
+  background: #40223a;
+  border-color: #54304a;
+  border-inline-start-color: #e0699a;
+}
+body.night .fm-streak-t {
+  color: #c9a3b0;
+}
+body.night .fm-streak-n {
+  color: #e89ab8;
+}
+body.night .fm-grid .fm-tile.fm-tv-cream {
+  background:
+    linear-gradient(
+      180deg,
+      #46304a,
+      #3a2438);
+  box-shadow: 0 3px 0 #54304a;
+}
+body.night .fm-grid .fm-tile.fm-tv-white {
+  background: #40223a;
+  box-shadow: 0 3px 0 #54304a;
+}
+body.night .fm-grid .fm-tile .fm-tile-t {
+  color: #f2dee6;
+}
+body.night .fm-grid .fm-tile.fm-tv-plum {
+  background:
+    linear-gradient(
+      180deg,
+      #553051,
+      #44203f);
+  box-shadow: 0 3px 0 #2a1322;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
